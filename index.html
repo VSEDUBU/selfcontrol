@@ -1,131 +1,214 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>自我管制清單總覽</title>
+<title>Self-Control List Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12110f);--ink:light-dark(#1a1817,#ece8e4);--mute:light-dark(#6b6460,#a39c96);--rule:light-dark(#e6e1dd,#2c2925);--soft:light-dark(#f6f3f1,#1c1a17);--acc:light-dark(#0d7680,#4fb3bc);--accsoft:light-dark(#e2f1f2,#173235);--warn:light-dark(#990f3d,#ff8fae);--warnsoft:light-dark(#fbe7ee,#3a1622)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12110f);--ink:light-dark(#1a1817,#ece8e4);--mute:light-dark(#6b6460,#a39c96);--rule:light-dark(#e6e1dd,#2c2925);--soft:light-dark(#f6f3f1,#1c1a17);--acc:light-dark(#0d7680,#4fb3bc);--accsoft:light-dark(#e2f1f2,#173235);--warn:light-dark(#990f3d,#ff8fae);--warnsoft:light-dark(#fbe7ee,#3a1622);--amb:light-dark(#9a4a00,#f5b041);--ambsoft:light-dark(#fdf1e2,#38270f);--blue:light-dark(#0279b5,#5cc3f5)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC","Libre Franklin",system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:16px}
-h1{font:800 clamp(28px,4vw,42px)/1.05 "Libre Franklin","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(5vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{font:800 clamp(28px,4vw,40px)/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:800 28px/1.1 "Libre Franklin","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0}
+h3{font:700 17px/1.3 "Libre Franklin",sans-serif;margin:0 0 10px}
 .src{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.src b{color:var(--amb);font-weight:600}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
-.btn{font:600 14px "Noto Sans TC",sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn:hover{background:var(--acc)}.btn:disabled{opacity:.5;cursor:default}
-.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.ghost:hover{background:var(--accsoft)}
-.login{max-width:520px;margin:48px auto;text-align:center}
-.login p{color:var(--mute)}
-.strip{display:grid;gap:2px;margin-top:20px}
-.vrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.vname{font-weight:700;font-size:16px}
-.vname small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.btn{font:600 14px "Libre Franklin",sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--acc)}.btn:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.ghost:hover{background:var(--soft);color:var(--ink)}
+.sm{min-height:32px;padding:5px 10px;font-size:13px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-top:20px;overflow-x:auto}
+.tabs a{padding:10px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs a.on{color:var(--ink);border-color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:20px 0}
+.kpi{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:800 30px/1.1 "Libre Franklin",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi.warn b{color:var(--warn)}.kpi.amb b{color:var(--amb)}
+.panel{border:1px solid var(--rule);border-radius:10px;padding:16px;margin-bottom:20px}
+.sheets{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.sheets label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.sheets input{width:18px;height:18px;accent-color:var(--acc)}
+.muted{color:var(--mute);font-size:13px}
+.vb{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.vb:first-child{border-top:1px solid var(--rule)}
+.vn{font-weight:700;font-size:16px}
+.vn small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.bd{display:inline-block;font:600 11px/1 "Libre Franklin",sans-serif;padding:4px 7px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.bd.ok{background:var(--accsoft);color:var(--acc)}.bd.warn{background:var(--warnsoft);color:var(--warn)}.bd.amb{background:var(--ambsoft);color:var(--amb)}
 .sq{display:flex;flex-wrap:wrap;gap:6px}
-.sq button{width:34px;height:34px;border-radius:6px;border:2px solid var(--acc);background:transparent;cursor:pointer;font:700 12px "Libre Franklin",sans-serif;color:var(--acc);padding:0}
+.sq button{position:relative;width:34px;height:34px;border-radius:6px;border:2px solid var(--acc);background:transparent;cursor:pointer;font:700 12px "Libre Franklin",sans-serif;color:var(--acc);padding:0}
 .sq button.on{background:var(--acc);color:var(--bg)}
-.sq button.sel{outline:3px solid var(--ink);outline-offset:2px}
+.sq button.hit::after{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:var(--warn);border:2px solid var(--bg)}
+.sq button.must{box-shadow:0 4px 0 -1px var(--amb)}
 .sq .none{color:var(--mute);font-size:13px}
-.vfig{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.vfig b{font:800 24px "Libre Franklin",sans-serif;display:block;line-height:1.1}
-.vfig span{color:var(--mute);font-size:12px}
-.legend{display:flex;gap:16px;color:var(--mute);font-size:13px;margin-top:10px;flex-wrap:wrap}
+.nums{display:grid;grid-template-columns:repeat(3,auto);gap:4px 14px;text-align:right;font-variant-numeric:tabular-nums}
+.nums b{font:800 18px/1 "Libre Franklin",sans-serif;display:block}
+.nums span{font-size:11px;color:var(--mute)}
+.nums .w b{color:var(--warn)}.nums .a b{color:var(--amb)}
+.vact{display:flex;flex-direction:column;gap:6px}
+.legend{display:flex;gap:16px;color:var(--mute);font-size:12px;margin-top:10px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--acc);vertical-align:-1px;margin-right:6px}
-.legend i.f{background:var(--acc)}
-.main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-@media(min-width:900px){.main{grid-template-columns:240px minmax(0,1fr)}.nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
-.search{width:100%;font:16px "Noto Sans TC",sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.legend i.f{background:var(--acc)}.legend i.h{border:0;border-radius:50%;background:var(--warn)}.legend i.m{border:0;height:3px;background:var(--amb);vertical-align:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
+@media(min-width:960px){.main{grid-template-columns:250px minmax(0,1fr)}.nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
+.search{width:100%;font:16px "Libre Franklin","Noto Sans TC",sans-serif;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
 .search:focus{outline:2px solid var(--acc);border-color:transparent}
-.nav h3{font-size:13px;color:var(--mute);font-weight:500;margin:18px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{font:600 12px "Libre Franklin",sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav h4{font-size:12px;color:var(--mute);font-weight:600;margin:16px 0 4px}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.nav li button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:8px 10px;font:14px "Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer;min-height:40px;align-items:center}
+.nav li button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:7px 10px;font:14px "Libre Franklin","Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer;min-height:38px;align-items:center}
 .nav li button:hover{background:var(--soft)}
 .nav li button.sel{background:var(--accsoft);color:var(--acc);font-weight:700}
-.nav li em{font-style:normal;color:var(--mute);font-size:12px;white-space:nowrap}
-.ferr{color:var(--warn);font-size:13px;padding:4px 10px}
-@media(max-width:899px){.nav ul{flex-direction:row;flex-wrap:wrap;gap:6px}.nav li button{border:1px solid var(--rule);width:auto}}
-.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
-h2{font:800 30px/1.1 "Libre Franklin","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mute);font-size:13px;margin-top:6px}
+.nav li em{font-style:normal;display:flex;gap:4px}
+.ferr{color:var(--warn);font-size:12px;padding:2px 10px}
+@media(max-width:959px){.nav ul{flex-direction:row;flex-wrap:wrap;gap:6px}.nav li button{border:1px solid var(--rule);width:auto}}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mute);font-size:13px;margin-top:6px}
 .meta b{color:var(--ink);font-weight:500}
-.note{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--mute);margin:12px 0}
+.dtabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.dtabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font:600 14px "Libre Franklin",sans-serif;color:var(--mute);cursor:pointer;margin-bottom:-1px}
+.dtabs button.on{color:var(--ink);border-color:var(--acc)}
+a{color:var(--acc)}
+.note{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--mute);margin:10px 0}
 .scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th{background:var(--soft);text-align:left;font-weight:700;white-space:nowrap;padding:8px 10px;border-bottom:1px solid var(--rule)}
-td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:pre-wrap;max-width:280px}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:pre-wrap;max-width:260px}
 td.pn{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}
-tr.ban td{background:var(--warnsoft);color:var(--warn)}
-.empty{padding:48px 16px;text-align:center;color:var(--mute);border:1px dashed var(--rule);border-radius:8px}
-.alert{border-left:3px solid var(--warn);background:var(--warnsoft);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:20px;overflow-wrap:anywhere}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.red td{color:var(--warn)}tr.blue td{color:var(--blue)}tr.strike td:not(.chk){text-decoration:line-through}
+td.must{background:var(--ambsoft);box-shadow:inset 0 -2px 0 var(--amb);cursor:help}
+td.adv{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--amb) 45%,transparent);cursor:help}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--rule);border-radius:8px}
+.alert{border-left:3px solid var(--warn);background:var(--warnsoft);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px;overflow-wrap:anywhere}
 .alert b{color:var(--warn)}
-.prog{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.prog{height:4px;background:var(--rule);border-radius:2px;overflow:hidden;margin-top:8px}
 .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.login{max-width:520px;margin:40px auto;text-align:center}
+.login p{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.bar i{display:block;height:14px;background:var(--acc);border-radius:3px}
+.bar span{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+select{font:14px "Libre Franklin","Noto Sans TC",sans-serif;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:38px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg>div{background:var(--bg);border-radius:12px;padding:18px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;gap:10px}
+.dlg textarea{width:100%;min-height:50vh;font:13px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:10}
 [hidden]{display:none!important}
-@media(max-width:600px){.vrow{grid-template-columns:minmax(0,1fr) auto}.vrow .sq{grid-column:1/-1;order:3}h2{font-size:24px}}
+@media(max-width:760px){.vb{grid-template-columns:minmax(0,1fr) auto}.vb .sq{grid-column:1/-1;order:3}.vb .vact{grid-column:1/-1;order:4;flex-direction:row;flex-wrap:wrap}h2{font-size:23px}}
+@media print{.acts,.tabs,.nav,.dtabs,.vact,.chips,#status,.no-print{display:none!important}.main{display:block}.scroll{overflow:visible;border:0}td{max-width:none}body{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
 <body>
-<div class="band"><div class="wrap">
+<header class="band" style="padding-bottom:0"><div class="wrap">
   <div class="top">
     <div>
-      <h1>自我管制清單總覽</h1>
-      <div class="src" id="src">Dropbox · D-PG_PDM / 03_Product / 05. ViewSonic Self-Control List</div>
+      <h1>Self-Control List Dashboard</h1>
+      <div class="src" id="src">Source: Dropbox · D-PG_PDM / 03_Product / 05. ViewSonic Self-Control List</div>
     </div>
     <div class="acts" id="acts" hidden>
-      <button class="btn" id="reload">重新讀取</button>
-      <button class="btn ghost" id="logout">登出 Dropbox</button>
+      <button class="btn" id="reload">Refresh</button>
+      <button class="btn ghost" id="expParts">Export all parts</button>
+      <button class="btn ghost" id="expIssues">Export all issues</button>
+      <button class="btn ghost" id="print">Print</button>
+      <button class="btn ghost" id="logout">Sign out</button>
     </div>
   </div>
+  <nav class="tabs" id="tabs" hidden>
+    <a href="#view=overview" data-v="overview">Overview</a>
+    <a href="#view=models" data-v="models">Models</a>
+    <a href="#view=insights" data-v="insights">Insights</a>
+  </nav>
   <div id="status"></div>
-  <div class="strip" id="strip"></div>
-  <div class="legend" id="legend" hidden><span><i class="f"></i>已有料件資料</span><span><i></i>頁籤空白</span><span>點方塊可直接開啟該機種</span></div>
-</div></div>
+</div></header>
 
-<div class="band" style="padding-top:0"><div class="wrap main" id="mainwrap" hidden>
-  <aside class="nav">
-    <input class="search" id="q" type="search" placeholder="搜尋料號、品牌、物料名稱" autocomplete="off">
-    <div id="nav"></div>
-  </aside>
-  <section id="detail"></section>
-</div></div>
+<main class="band" style="padding-top:0"><div class="wrap">
+  <section id="vOverview" hidden></section>
+  <section id="vModels" hidden><div class="main">
+    <aside class="nav">
+      <input class="search" id="q" type="search" placeholder="Search part no., brand, item…" autocomplete="off">
+      <div class="chips" id="chips">
+        <button data-f="all" class="on">All</button><button data-f="issues">Must-fix</button><button data-f="hits">Restricted</button><button data-f="empty">Empty</button>
+      </div>
+      <div id="navlist"></div>
+    </aside>
+    <div id="detail"></div>
+  </div></section>
+  <section id="vInsights" hidden></section>
+</div></main>
+<div class="dlg" id="dlg" hidden><div><h3 id="dlgT">Email text</h3><p class="muted" style="margin:0">Copy the text below into your email.</p><textarea id="dlgX" readonly></textarea><div class="row"><button class="btn" id="dlgC">Close</button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
-/* ===== 設定：把 Dropbox App Key 填在這裡 ===== */
-const DROPBOX_APP_KEY = "cjqnrjbobzlrfo2";
-const FOLDER_PATH = "/D-PG_PDM/03_Product/05. ViewSonic Self-Control List";
-const FOLDER_NS_PATH = "ns:11692410817/03_Product/05. ViewSonic Self-Control List";
-/* ============================================ */
+/* ===== Settings ===== */
+const CFG = {
+  APP_KEY: "cjqnrjbobzlrfo2",
+  FOLDER: "/D-PG_PDM/03_Product/05. ViewSonic Self-Control List",
+  FOLDER_NS: "ns:11692410817/03_Product/05. ViewSonic Self-Control List",
+  ROOT_NAME: "05. viewsonic self-control list/",
+  STALE_DAYS: 30
+};
+/* Brand aliases: brand as written by vendors -> name as it appears on the restriction list.
+   More can be added in an Excel file whose name contains "alias" in "00. Restriction List" (column A = brand, column B = listed name). */
+const BUILTIN_ALIAS = {"京东方":["BOE"],"京東方":["BOE"],"长江存储":["YMTC"],"長江存儲":["YMTC"],"长鑫":["CXMT"],"長鑫":["CXMT"],"长鑫存储":["CXMT"],"华为":["Huawei"],"華為":["Huawei"],"海思":["HiSilicon"],"海康":["Hikvision"],"海康威视":["Hikvision"],"大华":["Dahua"],"大華":["Dahua"],"中芯":["SMIC"],"中芯国际":["SMIC"],"天马":["Tianma"],"天馬":["Tianma"],"普联":["TP-Link"],"宁德时代":["CATL"],"比亚迪":["BYD"],"移远":["Quectel"],"移远通信":["Quectel"],"瑞芯微":["Rockchip"],"兆易创新":["GigaDevice"],"晶存":["Rayson"],"佰维":["Biwin"],"江波龙":["Longsys"],"群联":["Phison"],"德明利":["Twsc"],"中国":["China"],"中國":["China"],"台湾":["Taiwan"],"台灣":["Taiwan"],"美国":["USA"],"美國":["USA"],"主板":["Mainboard"]};
+/* ===================== */
 
-const ROOT_NAME = "05. viewsonic self-control list/";
-const COLS = ["序號","主/替","物料名稱","料號","位元數","規格","數量","品牌","品牌國籍","成品","備註"];
+const COLS = ["No.","Main/Alt","Item Name","Part Number","Bit Width","Specification","Qty","Brand","Brand Origin","Finished Goods","Notes"];
+const TITLE_RE = /ViewSonic自我管制清單\s*ViewSonic Self-Control List/;
+const CJK = /[㐀-鿿豈-﫿]/;
+const REQ = [["SoC",/soc|system\s*chip/i],["LAN IC",/lan\s*ic|rj45\s*ic|lan芯片|\blan\b/i,/usb/i],["MCU",/mcu/i],["DDR IC",/ddr/i],["eMMC IC",/emmc/i],["PMU IC",/pmu/i],["HDMI SW IC",/hdmi\s*sw|hdmi\s*switch/i],["HDMI to MIPI IC",/hdmi\s*to\s*mipi/i],["RJ45 to USB IC",/rj45.*usb/i]];
+const STOP = new Set("co ltd limited inc incorporated corp corporation company group holdings holding technology technologies tech plc llc gmbh sa sau ag bv pty the of and international electronics electronic semiconductor semiconductors microelectronics science sciences digital information industrial industry industries systems system network networks communications communication global".split(" "));
+const GEO = new Set("china chinese shenzhen beijing shanghai hangzhou guangzhou wuhan hefei chengdu nanjing tianjin xiamen xian xi an hong kong jiangsu zhejiang guangdong fujian anhui sichuan shandong usa america americas".split(" "));
 const REDIRECT = location.origin + location.pathname;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }, del: k => { try { localStorage.removeItem(k); } catch {} } };
 const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const fmt = iso => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; const p = x => String(x).padStart(2, "0"); return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-let vendors = [], sel = null, query = "", pathRoot = null;
+const p2 = x => String(x).padStart(2, "0");
+const fmt = iso => { if (!iso) return ""; const d = new Date(iso); return isNaN(d) ? "" : `${d.getFullYear()}/${p2(d.getMonth() + 1)}/${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const fmtD = iso => fmt(iso).slice(0, 10);
+const today8 = () => { const d = new Date(); return `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`; };
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9㐀-鿿]/g, "");
+const normPN = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const isNA = s => /^n\/?a$/i.test(String(s || "").trim());
+const core0 = s => String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9㐀-鿿]+/g, " ").split(" ").filter(w => w && !STOP.has(w)).join(" ");
+const allGeo = c => c.split(" ").every(w => GEO.has(w));
 
-/* ---------- Dropbox OAuth (PKCE，不需要密鑰) ---------- */
+const S = { vendors: [], rx: null, rxSheets: [], rxInfo: [], enabled: new Set(), internal: [], alias: new Map(), loadedAt: null, cached: false, live: false, loading: false };
+const UI = { view: "overview", sel: null, query: "", filter: "all", dtab: "parts", insV: "all" };
+let pathRoot = null;
+
+/* ---------- Dropbox sign-in (OAuth PKCE, no secret) ---------- */
 async function login() {
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
   const challenge = b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
   const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
-  sessionStorage.setItem("dbx_pkce", JSON.stringify({ verifier, state }));
+  sessionStorage.setItem("dbx_pkce", JSON.stringify({ verifier, state, hash: location.hash }));
   const u = new URL("https://www.dropbox.com/oauth2/authorize");
-  Object.entries({ client_id: DROPBOX_APP_KEY, response_type: "code", code_challenge: challenge, code_challenge_method: "S256", redirect_uri: REDIRECT, token_access_type: "offline", state }).forEach(([k, v]) => u.searchParams.set(k, v));
+  Object.entries({ client_id: CFG.APP_KEY, response_type: "code", code_challenge: challenge, code_challenge_method: "S256", redirect_uri: REDIRECT, token_access_type: "offline", state }).forEach(([k, v]) => u.searchParams.set(k, v));
   location.href = u.toString();
 }
 async function tokenRequest(params) {
-  const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: DROPBOX_APP_KEY, ...params }) });
-  if (!r.ok) throw new Error("登入失敗：" + (await r.text()).slice(0, 200));
+  const r = await fetch("https://api.dropboxapi.com/oauth2/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: CFG.APP_KEY, ...params }) });
+  if (!r.ok) throw new Error("Sign-in failed: " + (await r.text()).slice(0, 200));
   const j = await r.json(), old = store.get("dbx_tok") || {};
   const tok = { access: j.access_token, exp: Date.now() + (j.expires_in || 14400) * 1000, refresh: j.refresh_token || old.refresh };
   store.set("dbx_tok", tok); return tok;
@@ -133,11 +216,11 @@ async function tokenRequest(params) {
 async function handleRedirect() {
   const q = new URLSearchParams(location.search);
   if (!q.has("code") && !q.has("error")) return;
-  history.replaceState(null, "", REDIRECT);
-  if (q.has("error")) throw new Error("Dropbox 登入被取消或失敗：" + (q.get("error_description") || q.get("error")));
   const saved = JSON.parse(sessionStorage.getItem("dbx_pkce") || "{}");
   sessionStorage.removeItem("dbx_pkce");
-  if (!saved.state || saved.state !== q.get("state")) throw new Error("登入驗證失敗，請再登入一次。");
+  history.replaceState(null, "", REDIRECT + (saved.hash || ""));
+  if (q.has("error")) throw new Error("Dropbox sign-in was cancelled or failed: " + (q.get("error_description") || q.get("error")));
+  if (!saved.state || saved.state !== q.get("state")) throw new Error("Sign-in check failed. Please sign in again.");
   await tokenRequest({ grant_type: "authorization_code", code: q.get("code"), code_verifier: saved.verifier, redirect_uri: REDIRECT });
 }
 async function accessToken(force) {
@@ -150,7 +233,7 @@ async function accessToken(force) {
 }
 async function dbx(url, opts, retried) {
   const tok = await accessToken(retried);
-  if (!tok) throw Object.assign(new Error("請重新登入 Dropbox"), { auth: true });
+  if (!tok) throw Object.assign(new Error("Please sign in to Dropbox again."), { auth: true });
   const h = { Authorization: "Bearer " + tok, ...(pathRoot ? { "Dropbox-API-Path-Root": pathRoot } : {}), ...(opts.headers || {}) };
   const r = await fetch(url, { ...opts, method: "POST", headers: h });
   if (r.status === 401 && !retried) return dbx(url, opts, true);
@@ -158,153 +241,514 @@ async function dbx(url, opts, retried) {
   return r;
 }
 const api = async (ep, body) => (await dbx("https://api.dropboxapi.com/2/" + ep, { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? null) })).json();
-const download = async id => (await dbx("https://content.dropboxapi.com/2/files/download", { headers: { "Dropbox-API-Arg": JSON.stringify({ path: id }) } })).arrayBuffer();
+const asciiJson = o => JSON.stringify(o).replace(/[\u007f- ]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+const download = async path => (await dbx("https://content.dropboxapi.com/2/files/download", { headers: { "Dropbox-API-Arg": asciiJson({ path }) } })).arrayBuffer();
 
-/* ---------- 讀取與解析 ---------- */
+/* ---------- Reading and parsing ---------- */
 async function listAll() {
   let res;
-  try { res = await api("files/list_folder", { path: FOLDER_PATH, recursive: true }); }
-  catch (e) { if (e.status !== 409) throw e; res = await api("files/list_folder", { path: FOLDER_NS_PATH, recursive: true }); }
+  try { res = await api("files/list_folder", { path: CFG.FOLDER, recursive: true }); }
+  catch (e) { if (e.status !== 409) throw e; res = await api("files/list_folder", { path: CFG.FOLDER_NS, recursive: true }); }
   const out = [...res.entries];
   while (res.has_more) { res = await api("files/list_folder/continue", { cursor: res.cursor }); out.push(...res.entries); }
   return out;
 }
-function modelsOf(wb) {
-  const models = [];
+const isRed = rgb => { const h = String(rgb || "").slice(-6); if (h.length < 6) return false; const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return r >= 170 && g <= 100 && b <= 100; };
+const isBlue = rgb => { const h = String(rgb || "").slice(-6); if (h.length < 6) return false; const r = parseInt(h.slice(0, 2), 16), b = parseInt(h.slice(4, 6), 16); return b >= 170 && r <= 120; };
+async function readStyles(buf) {
+  try {
+    const zip = await JSZip.loadAsync(buf), P = new DOMParser();
+    const x = async p => { const f = zip.file(p); return f ? P.parseFromString(await f.async("string"), "application/xml") : null; };
+    const wbx = await x("xl/workbook.xml"), rel = await x("xl/_rels/workbook.xml.rels"), sty = await x("xl/styles.xml");
+    if (!wbx || !rel || !sty) return null;
+    const tgt = {}; for (const r of rel.getElementsByTagName("Relationship")) tgt[r.getAttribute("Id")] = r.getAttribute("Target");
+    const fontsEl = sty.getElementsByTagName("fonts")[0], xfsEl = sty.getElementsByTagName("cellXfs")[0];
+    const fonts = fontsEl ? [...fontsEl.getElementsByTagName("font")].map(f => { const s = f.getElementsByTagName("strike")[0], c = f.getElementsByTagName("color")[0]; return { strike: !!s && !/^(0|false)$/.test(s.getAttribute("val") || ""), rgb: c ? c.getAttribute("rgb") || "" : "" }; }) : [];
+    const xfs = xfsEl ? [...xfsEl.getElementsByTagName("xf")].map(xf => fonts[+xf.getAttribute("fontId") || 0] || {}) : [];
+    const out = {};
+    for (const s of wbx.getElementsByTagName("sheet")) {
+      let t = tgt[s.getAttribute("r:id")]; if (!t) continue;
+      t = t.replace(/^\//, ""); if (!t.startsWith("xl/")) t = "xl/" + t;
+      const sx = await x(t); if (!sx) continue;
+      const m = {};
+      for (const c of sx.getElementsByTagName("c")) { const f = xfs[+(c.getAttribute("s") || 0)]; if (!f) continue; const red = isRed(f.rgb), blue = isBlue(f.rgb); if (f.strike || red || blue) m[c.getAttribute("r")] = { strike: f.strike, red, blue }; }
+      out[s.getAttribute("name")] = m;
+    }
+    return out;
+  } catch { return null; }
+}
+function sheetRows(ws) {
+  if (!ws || !ws["!ref"]) return { rows: [], r0: 0, c0: 0 };
+  const rg = XLSX.utils.decode_range(ws["!ref"]);
+  return { rows: XLSX.utils.sheet_to_json(ws, { header: 1, defval: "", raw: false, blankrows: true }).map(r => r.map(c => String(c ?? ""))), r0: rg.s.r, c0: rg.s.c };
+}
+function parseModels(wb, styles) {
+  const models = [], internal = [];
   for (const name of wb.SheetNames) {
+    const { rows, r0, c0 } = sheetRows(wb.Sheets[name]);
+    if (/內部物料管制|internal/i.test(name)) {
+      const hi = rows.findIndex(r => r.some(c => /料號|part\s*number/i.test(c)));
+      if (hi >= 0) { const pc = rows[hi].findIndex(c => /料號|part\s*number/i.test(c)), ic = rows[hi].findIndex(c => /物料名稱|item\s*name/i.test(c)), nc = rows[hi].findIndex(c => /備註|notes?/i.test(c));
+        for (const r of rows.slice(hi + 1)) { const pn = (r[pc] || "").trim(); if (normPN(pn).length >= 5) internal.push({ pn, item: ic >= 0 ? r[ic] : "", note: nc >= 0 ? r[nc] : "" }); } }
+      continue;
+    }
     if (/^for example$/i.test(name.trim())) continue;
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: "", raw: false, blankrows: false }).map(r => r.map(c => String(c ?? "")));
     const joined = rows.map(r => r.join(" "));
-    if (!joined.some(t => /ViewSonic自我管制清單\s*ViewSonic Self-Control List/.test(t))) continue;
-    const metaT = joined.find(t => t.includes("型號 Model")) || "";
+    if (!joined.some(t => TITLE_RE.test(t))) continue;
+    const metaT = joined.find(t => /型號 Model/.test(t)) || "";
     const g = re => ((metaT.match(re) || [])[1] || "").trim();
-    const meta = { model: g(/型號 Model：([\s\S]*?)(?=廠商名稱|$)/), by: g(/填表人 Prepared by：([\s\S]*?)(?=填表日期|$)/), date: g(/填表日期 Date：([\s\S]*)$/) };
-    const hi = rows.findIndex(r => r.some(c => /^序號/.test(c.trim())));
-    let data = [];
+    const meta = { model: g(/型號 Model[：:]([\s\S]*?)(?=廠商名稱|$)/), vendor: g(/廠商名稱 Vendor[：:]([\s\S]*?)(?=填表人|$)/), by: g(/填表人 Prepared by[：:]([\s\S]*?)(?=填表日期|$)/), date: g(/填表日期 Date[：:]([\s\S]*)$/) };
+    const hdr = c => /^(序號|No\.?)(\s|$)/i.test(c.trim());
+    const hi = rows.findIndex(r => r.some(hdr));
+    const data = [];
     if (hi >= 0) {
-      const col = rows[hi].findIndex(c => /^序號/.test(c.trim()));
-      data = rows.slice(hi + 1).map(r => COLS.map((_, i) => r[col + i] ?? "")).filter(r => r.some(c => c.trim()));
+      const col = rows[hi].findIndex(hdr), sm = styles ? styles[name] || {} : null;
+      for (let i = hi + 1; i < rows.length; i++) {
+        const c = COLS.map((_, j) => (rows[i][col + j] ?? "").trim());
+        if (!c.some(Boolean)) continue;
+        let st = null;
+        if (sm) { st = { red: false, blue: false, strike: false }; for (let j = 0; j < COLS.length; j++) { const s = sm[XLSX.utils.encode_cell({ r: r0 + i, c: c0 + col + j })]; if (s) { st.red ||= s.red; st.blue ||= s.blue; st.strike ||= s.strike; } } }
+        data.push({ c, rowNum: r0 + i + 1, st });
+      }
     }
     models.push({ name: name.trim(), meta, rows: data });
   }
-  return models;
+  return { models, internal };
 }
-async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k]); } })); }
-
-async function load() {
-  $("reload").disabled = true;
-  $("status").innerHTML = `<div class="note">正在讀取資料夾…</div><div class="prog"><i id="bar"></i></div>`;
-  try {
-    if (!pathRoot) {
-      const acct = await api("users/get_current_account");
-      pathRoot = JSON.stringify({ ".tag": "root", root: acct.root_info.root_namespace_id });
-      $("logout").textContent = "登出 " + (acct.name?.display_name || "Dropbox");
+function parseRestriction(wb) {
+  const sheets = [];
+  for (const name of wb.SheetNames) {
+    const { rows } = sheetRows(wb.Sheets[name]);
+    let hi = -1, nc = -1;
+    for (let i = 0; i < Math.min(rows.length, 20) && hi < 0; i++) { const j = rows[i].findIndex(c => /^(company|entity|name)( name)?$|^name of (entity|company)$|^entity name$/i.test(c.trim())); if (j >= 0) { hi = i; nc = j; } }
+    if (hi < 0) { sheets.push({ name, entities: [], skipped: true }); continue; }
+    const h = rows[hi], fc = re => h.findIndex(c => re.test(c));
+    const noteC = fc(/^note/i), lawC = fc(/source of law|license requirement|law/i);
+    const ents = [];
+    for (const r of rows.slice(hi + 1)) {
+      let n = (r[nc] || "").trim(); if (!n) continue;
+      n = n.replace(/^[—–-]+\s*/, "").split(/\s+a\.k\.a\.?/i)[0].split(/,\s*(?=[^,]*\d)/)[0].replace(/[.;:,]+$/, "").trim();
+      if (n.length < 2) continue;
+      ents.push({ name: n, note: noteC >= 0 ? (r[noteC] || "").trim() : "", law: lawC >= 0 ? (r[lawC] || "").split("\n")[0].slice(0, 90) : "", sheet: name });
     }
-    const entries = await listAll();
-    const byFolder = new Map();
-    for (const e of entries) {
-      const p = String(e.path_lower || ""), k = p.indexOf(ROOT_NAME); if (k < 0) continue;
-      const segL = p.slice(k + ROOT_NAME.length).split("/");
-      const segD = String(e.path_display || "").split("/").slice(-segL.length);
-      if (/restriction/i.test(segL[0])) continue;
-      const folder = segD[0];
-      if (segL.length === 1 && e[".tag"] === "folder") { if (!byFolder.has(folder)) byFolder.set(folder, []); }
-      else if (segL.length === 2 && e[".tag"] === "file" && /\.xlsx$/i.test(segL[1])) {
-        if (!byFolder.has(folder)) byFolder.set(folder, []);
-        byFolder.get(folder).push({ name: segD[1], id: e.id, modified: e.client_modified || e.server_modified, path: e.path_display });
-      }
-    }
-    vendors = [...byFolder.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([folder, files]) => ({ folder, name: folder.replace(/^\d+\.\s*/, ""), files }));
-    const all = vendors.flatMap(v => v.files); let done = 0;
-    await pool(all, 3, async f => {
-      try { f.models = modelsOf(XLSX.read(await download(f.id), { type: "array" })); }
-      catch (e) { f.error = e.auth ? "登入已失效" : "讀取失敗（" + (e.status || "") + "）"; f.models = []; }
-      done++; const b = $("bar"); if (b) b.style.width = (done / all.length * 100) + "%";
-      const n = document.querySelector("#status .note"); if (n) n.textContent = `正在讀取檔案 ${done} / ${all.length}…`;
-    });
-    $("status").innerHTML = "";
-    $("src").textContent = `Dropbox · D-PG_PDM / 03_Product / 05. ViewSonic Self-Control List · 讀取於 ${fmt(new Date().toISOString())}`;
-    if (!findSel()) { const first = allModels().find(m => m.m.rows.length) || allModels()[0]; sel = first ? first.key : null; }
-    render();
-  } catch (e) {
-    if (e.auth) return showLogin();
-    const nf = e.status === 409 && /not_found/.test(e.body || "");
-    $("status").innerHTML = `<div class="alert"><b>無法讀取 Dropbox</b><br>${nf ? "找不到「05. ViewSonic Self-Control List」資料夾，請確認你登入的 Dropbox 帳號有這個資料夾的權限。" : esc(e.message)}</div>`;
+    sheets.push({ name, entities: ents });
   }
-  $("reload").disabled = false;
+  return sheets;
+}
+function date8Of(f) {
+  const m8 = f.name.match(/(20\d{6})/); if (m8) return m8[1];
+  const m4 = f.name.match(/_(\d{4})(?=\D*\.xlsx$)/i); const y = new Date(f.modified || Date.now()).getFullYear();
+  return m4 ? y + m4[1] : "";
 }
 
-/* ---------- 畫面 ---------- */
-const allModels = () => vendors.flatMap(v => v.files.flatMap(f => (f.models || []).map(m => ({ v, f, m, key: v.folder + "|" + f.name + "|" + m.name }))));
-const findSel = () => allModels().find(x => x.key === sel);
+/* ---------- Restriction matching ---------- */
+function buildIndex() {
+  const push = (m, k, e) => { if (!m.has(k)) m.set(k, []); m.get(k).push(e); };
+  const core = new Map(), acr = new Map(), first = new Map(), cjk = [];
+  for (const s of S.rxSheets) { if (!S.enabled.has(s.name)) continue;
+    for (const e of s.entities) {
+      const c = core0(e.name);
+      if (c && !allGeo(c)) { push(core, c, e); const ft = c.split(" ").find(w => !GEO.has(w)); if (ft && ft.length >= 4) push(first, ft, e); }
+      for (const m of e.name.matchAll(/\(([^)]+)\)/g)) { const a = m[1].trim().toLowerCase(); if (a.length >= 2 && a.length <= 30) push(acr, a, e); const ac = core0(m[1]); if (ac && ac.length >= 3 && !allGeo(ac)) push(core, ac, e); }
+      if (CJK.test(e.note)) cjk.push(e);
+    } }
+  return { core, acr, first, cjk };
+}
+function matchBrand(brand, idx) {
+  const b = (brand || "").trim(); if (!b || isNA(b)) return null;
+  const cands = [b, ...(S.alias.get(b.toLowerCase()) || [])];
+  const noteParts = e => e.note.split(/[\/、,，\s]+/).map(s => s.trim()).filter(Boolean);
+  for (const c of cands) {
+    const a = idx.acr.get(c.toLowerCase().trim()); if (a) return { level: "hit", e: a[0], via: c };
+    const cc = core0(c); if (cc.length >= 3 && !allGeo(cc)) { const h = idx.core.get(cc); if (h) return { level: "hit", e: h[0], via: c }; }
+    if (CJK.test(c) && c.length >= 2) { const h = idx.cjk.find(e => noteParts(e).includes(c)); if (h) return { level: "hit", e: h, via: c }; }
+  }
+  for (const c of cands) {
+    const ft = core0(c).split(" ").find(w => w && !GEO.has(w));
+    if (ft && ft.length >= 4) { const p = idx.first.get(ft); if (p) return { level: "possible", e: p[0], via: c }; }
+    if (CJK.test(c) && c.length >= 2) { const h = idx.cjk.find(e => e.note.includes(c)); if (h) return { level: "possible", e: h, via: c }; }
+  }
+  return null;
+}
 
+/* ---------- SOP checks ---------- */
+function checkModel(m, f) {
+  const I = [], add = (sev, ri, ci, msg, fix) => I.push({ sev, ri, ci, msg, fix }), mt = m.meta;
+  [["model", "Model"], ["vendor", "Vendor"], ["by", "Prepared by"], ["date", "Date"]].forEach(([k, l]) => { if (!mt[k]) add("Must", null, null, `Header field “${l}” is empty`, `Fill in “${l}” in row 3.`); });
+  if (mt.model && norm(mt.model) !== norm(m.name)) add("Advisory", null, null, `Header model “${mt.model}” does not match the sheet name “${m.name}”`, "Use the same model name in the header and the sheet tab.");
+  if (!m.rows.length) { add("Must", null, null, "No parts are listed on this sheet", "List all key components (main and alternative parts) for this model."); return I; }
+  for (const [lab, re, ex] of REQ) if (!m.rows.some(r => re.test(r.c[2]) && !(ex && ex.test(r.c[2])))) add("Must", null, null, `Required item missing: ${lab}`, `Add a row for ${lab}. If the model does not use it, keep the row and enter N/A in columns D–J.`);
+  const seen = new Set(); let last = 0; const d8 = S.rx?.date8 || "YYYYMMDD";
+  m.rows.forEach((r, ri) => {
+    const c = r.c, skip = new Set();
+    for (let j = 0; j < 10; j++) if (CJK.test(c[j])) { skip.add(j); const en = S.alias.get(c[j].trim().toLowerCase()); add("Must", ri, j, `Chinese text in “${COLS[j]}”: ${c[j]}`, en ? `Use English, e.g. “${en[0]}”.` : "Use English."); }
+    const no = c[0].trim();
+    if (!skip.has(0)) { let mm;
+      if (/^\d+$/.test(no)) { const n = +no; if (last && n !== last + 1 && n !== last) add("Advisory", ri, 0, `No. jumps from ${last} to ${n}`, "Number rows consecutively."); last = n; seen.add(n); }
+      else if ((mm = no.match(/^(\d+)-(\d+)$/))) { if (!seen.has(+mm[1])) add("Must", ri, 0, `No. ${no} refers to No. ${mm[1]}, which is not above it`, "Place a DVT replacement directly under its original part."); }
+      else add("Must", ri, 0, no ? `Invalid No. “${no}”` : "No. is empty", "Use 1, 2, 3… and “n-1” for DVT replacements."); }
+    if (!skip.has(1) && !/^(main|alt\.?)$/i.test(c[1])) add("Must", ri, 1, c[1] ? `Main/Alt is “${c[1]}”` : "Main/Alt is empty", "Select “Main” or “Alt.” from the drop-down.");
+    if (!skip.has(2) && !c[2]) add("Must", ri, 2, "Item name is empty", "Enter the component category, e.g. (DDR IC).");
+    if (!skip.has(3) && !c[3]) add("Must", ri, 3, "Part number is empty", "Enter the full manufacturer part number, or N/A for PCBA / unused items.");
+    const proc = /soc|mcu|nfc|cpu|processor|controller|system\s*chip/i.test(c[2] + " " + c[5]) && !/switch|pfc|resonant|backlight/i.test(c[5]);
+    if (!skip.has(4)) { const b = c[4]; if (proc && !/^(n\/?a|(8|16|32|64)-bit)$/i.test(b)) add("Advisory", ri, 4, b ? `Bit width “${b}” is not in the expected format` : "Bit width is empty for a processor-type part", "Use “32-bit” or “64-bit”."); else if (!proc && b && !isNA(b)) add("Advisory", ri, 4, `Bit width “${b}” given for a non-processor part`, "Use N/A for non-processor parts."); }
+    if (!skip.has(6) && !/^(\d+(\.\d+)?|n\/?a)$/i.test(c[6])) add("Must", ri, 6, c[6] ? `Qty “${c[6]}” is not a number` : "Qty is empty", "Enter the quantity per unit as a number, or N/A if unused.");
+    if (!skip.has(7) && !c[7]) add("Must", ri, 7, "Brand is empty", "Enter the original manufacturer brand (not a distributor).");
+    if (!skip.has(8)) { if (!c[8]) add("Must", ri, 8, "Brand origin is empty", "Enter the brand’s headquarters country in English."); else if (!/^(n\/?a|[A-Za-z][A-Za-z .,'()&-]*)$/i.test(c[8])) add("Advisory", ri, 8, `Brand origin “${c[8]}” is not an English country name`, "Use an English country name, e.g. China, Taiwan, USA."); }
+    if (!skip.has(9) && !c[9]) add("Must", ri, 9, "Finished goods is empty", "Enter the board or assembly, e.g. Mainboard, Power board, Panel.");
+    const lines = c[10].split("\n").map(s => s.trim()).filter(Boolean), banned = /banned/i.test(c[10]);
+    if (!/^for vstw reference$/i.test(lines[0] || "")) add("Must", ri, 10, "Notes do not start with “For VSTW reference”", "Make “For VSTW reference” the first line of Notes.");
+    if (banned && !lines.some(l => /^\d{8}$/.test(l))) add("Must", ri, 10, "“NDAA Banned” note has no list version date", "Add the 8-digit list date (e.g. 20260901) above “NDAA Banned”.");
+    if (r.rx && r.rx.level === "hit" && !banned) add("Must", ri, 7, `Brand matches restricted entity “${r.rx.name}” (${r.rx.sheet}) but Notes are not marked`, `Confirm with ViewSonic. If confirmed, add “${d8}” and “NDAA Banned” to Notes and use red font.`);
+    if (r.rx && r.rx.level === "possible" && !banned) add("Advisory", ri, 7, `Brand may match restricted entity “${r.rx.name}” (${r.rx.sheet})`, "Review whether this brand is the listed entity or one of its subsidiaries.");
+    if (banned && !r.rx) add("Advisory", ri, 10, "Marked “NDAA Banned”, but the brand was not found in the selected restriction sheets", "Check the brand name or the list version used.");
+    if (r.internal) add("Must", ri, 3, `Part is on the ViewSonic internal restricted list (${r.internal.pn})`, "Replace this part. See the internal restricted list for the reason.");
+    if (f.styled && r.st) {
+      if (banned && !r.st.red) add("Advisory", ri, 10, "Restricted row is not in red font", "Change the whole row (A–K) to red font.");
+      if (/dvt/i.test(c[10]) && /replace/i.test(c[10]) && !r.st.blue) add("Advisory", ri, 10, "DVT replacement row is not in blue font", "Change the whole row (A–K) to blue font (#00B0F0).");
+      const mm = no.match(/^(\d+)-\d+$/);
+      if (mm) { let oi = -1; for (let k = ri - 1; k >= 0; k--) if (m.rows[k].c[0].trim() === mm[1]) { oi = k; break; } if (oi >= 0 && !m.rows[oi].st?.strike) add("Advisory", oi, 0, "Replaced original part is not struck through", "Apply strikethrough to the whole original row and keep it in place."); }
+    }
+  });
+  return I;
+}
+function analyze() {
+  const idx = S.rxSheets.length ? buildIndex() : null, memo = new Map();
+  for (const v of S.vendors) for (const f of v.files) for (const m of f.models || []) {
+    m.key = v.folder + "|" + f.name + "|" + m.name;
+    for (const r of m.rows) {
+      r.rx = null;
+      if (idx) { const b = r.c[7]; if (!memo.has(b)) memo.set(b, matchBrand(b, idx)); const h = memo.get(b); if (h) r.rx = { level: h.level, name: h.e.name, sheet: h.e.sheet, law: h.e.law, via: h.via }; }
+      const pn = normPN(r.c[3]), it = pn.length >= 5 && S.internal.find(i => pn.includes(normPN(i.pn)));
+      r.internal = it ? { pn: it.pn, item: it.item, note: it.note } : null;
+    }
+    m.issues = checkModel(m, f);
+  }
+}
+
+/* ---------- Load ---------- */
+async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k]); } })); }
+function status(msg, frac) { $("status").innerHTML = `<div class="note">${esc(msg)}</div><div class="prog"><i style="width:${Math.round((frac || 0) * 100)}%"></i></div>`; }
+function setBusy(b) { ["reload", "expParts", "expIssues"].forEach(id => $(id).disabled = b); }
+async function load() {
+  if (S.loading) return; S.loading = true; setBusy(true);
+  status("Reading folder…", 0.02);
+  try {
+    if (!pathRoot) { const acct = await api("users/get_current_account"); pathRoot = JSON.stringify({ ".tag": "root", root: acct.root_info.root_namespace_id }); $("logout").textContent = "Sign out (" + (acct.name?.display_name || "Dropbox") + ")"; }
+    const entries = await listAll(), vend = new Map(), rFiles = [];
+    for (const e of entries) {
+      const p = String(e.path_lower || ""), k = p.indexOf(CFG.ROOT_NAME); if (k < 0) continue;
+      const segL = p.slice(k + CFG.ROOT_NAME.length).split("/"), segD = String(e.path_display || "").split("/").slice(-segL.length);
+      const isX = e[".tag"] === "file" && /\.xlsx$/i.test(segL[segL.length - 1]);
+      const f = { name: segD[segD.length - 1], id: e.id, path: e.path_display, modified: e.client_modified || e.server_modified, server: e.server_modified };
+      if (/restriction/i.test(segL[0])) { if (segL.length === 2 && isX) rFiles.push(f); continue; }
+      if (segL.length === 1 && e[".tag"] === "folder") { if (!vend.has(segD[0])) vend.set(segD[0], []); }
+      else if (segL.length === 2 && isX) { if (!vend.has(segD[0])) vend.set(segD[0], []); vend.get(segD[0]).push(f); }
+    }
+    const aliasFile = rFiles.find(f => /alias/i.test(f.name));
+    const listFile = rFiles.filter(f => !/alias/i.test(f.name)).sort((a, b) => String(b.server).localeCompare(String(a.server)))[0];
+    const total = (listFile ? 1 : 0) + (aliasFile ? 1 : 0) + [...vend.values()].reduce((a, v) => a + v.length, 0); let done = 0;
+    const tick = msg => { done++; status(msg, done / Math.max(total, 1)); };
+    S.rxSheets = []; S.rx = null;
+    if (listFile) {
+      status("Reading restriction list…", 0.05);
+      try { S.rxSheets = parseRestriction(XLSX.read(await download(listFile.id), { type: "array" })); S.rx = { file: listFile.name, modified: listFile.modified, date8: date8Of(listFile), path: listFile.path }; }
+      catch (e) { S.rx = { file: listFile.name, error: "Could not read the restriction list (" + (e.status || e.message) + ")" }; }
+      tick("Reading restriction list…");
+    }
+    S.rxInfo = S.rxSheets.map(s => ({ name: s.name, count: s.entities.length, skipped: !!s.skipped }));
+    S.alias = new Map(Object.entries(BUILTIN_ALIAS).map(([k, v]) => [k.toLowerCase(), v])); S.aliasFile = null;
+    if (aliasFile) {
+      try { const wb = XLSX.read(await download(aliasFile.id), { type: "array" });
+        for (const n of wb.SheetNames) for (const r of sheetRows(wb.Sheets[n]).rows.slice(1)) { const a = (r[0] || "").trim(), b = (r[1] || "").trim(); if (a && b) { const k = a.toLowerCase(); S.alias.set(k, [...(S.alias.get(k) || []), b]); } }
+        S.aliasFile = aliasFile.name; } catch {}
+      tick("Reading brand aliases…");
+    }
+    const saved = store.get("scl_sheets"), usable = S.rxInfo.filter(s => !s.skipped).map(s => s.name);
+    S.enabled = new Set(saved ? usable.filter(n => saved.includes(n)) : usable.filter(n => /ndaa/i.test(n)));
+    if (!saved && !S.enabled.size) usable.forEach(n => S.enabled.add(n));
+    S.internal = [];
+    const vendors = [...vend.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([folder, files]) => ({ folder, name: folder.replace(/^\d+\.\s*/, ""), files }));
+    await pool(vendors.flatMap(v => v.files), 3, async f => {
+      try { const buf = await download(f.id), styles = await readStyles(buf), r = parseModels(XLSX.read(buf, { type: "array" }), styles);
+        f.models = r.models; f.styled = !!styles; r.internal.forEach(i => { if (!S.internal.some(x => normPN(x.pn) === normPN(i.pn))) S.internal.push(i); }); }
+      catch (e) { f.error = e.auth ? "Sign-in expired" : "Could not read file (" + (e.status || e.message || "") + ")"; f.models = []; }
+      tick("Reading vendor files…");
+    });
+    S.vendors = vendors; S.loadedAt = new Date().toISOString(); S.cached = false; S.live = true;
+    analyze(); saveCache(); $("status").innerHTML = ""; route();
+  } catch (e) {
+    if (e.auth) { S.loading = false; return showLogin(); }
+    const nf = e.status === 409 && /not_found/.test(e.body || "");
+    $("status").innerHTML = `<div class="alert"><b>Could not read Dropbox</b><br>${nf ? "The folder “05. ViewSonic Self-Control List” was not found. Make sure the Dropbox account you signed in with has access to it." : esc(e.message)}</div>`;
+  } finally { S.loading = false; setBusy(false); }
+}
+function saveCache() {
+  store.set("scl_cache_v2", { at: S.loadedAt, rx: S.rx, rxInfo: S.rxInfo, enabled: [...S.enabled], aliasFile: S.aliasFile,
+    vendors: S.vendors.map(v => ({ ...v, files: v.files.map(f => { const { revs, ...rest } = f; return rest; }) })) });
+}
+function loadCache() {
+  const c = store.get("scl_cache_v2"); if (!c || !c.vendors) return false;
+  S.vendors = c.vendors; S.rx = c.rx; S.rxInfo = c.rxInfo || []; S.enabled = new Set(c.enabled || []); S.loadedAt = c.at; S.aliasFile = c.aliasFile; S.cached = true; S.live = false;
+  S.alias = new Map(Object.entries(BUILTIN_ALIAS).map(([k, v]) => [k.toLowerCase(), v]));
+  return true;
+}
+
+/* ---------- Derived data ---------- */
+const models = () => S.vendors.flatMap(v => v.files.flatMap(f => (f.models || []).map(m => ({ v, f, m }))));
+const cnt = (m, sev) => (m.issues || []).filter(i => i.sev === sev).length;
+const hits = m => m.rows.filter(r => (r.rx && r.rx.level === "hit") || r.internal).length;
+const poss = m => m.rows.filter(r => r.rx && r.rx.level === "possible").length;
+function vstat(v) {
+  const ms = v.files.flatMap(f => (f.models || []).map(m => ({ f, m })));
+  const filled = ms.filter(x => x.m.rows.length).length;
+  const last = v.files.map(f => f.modified).filter(Boolean).sort().pop();
+  const status = !v.files.length ? ["No file", "warn"] : !ms.length ? ["No model sheets", "warn"] : !filled ? ["Not submitted", "warn"] : filled < ms.length ? ["Partial", "amb"] : ["Complete", "ok"];
+  const flags = [];
+  if (last && (Date.now() - new Date(last)) / 864e5 > CFG.STALE_DAYS) flags.push([`Not updated in ${CFG.STALE_DAYS}+ days`, "amb"]);
+  if (last && S.rx?.modified && new Date(last) < new Date(S.rx.modified)) flags.push(["Older than latest restriction list", "amb"]);
+  return { ms, filled, last, status, flags, parts: ms.reduce((a, x) => a + x.m.rows.length, 0), hit: ms.reduce((a, x) => a + hits(x.m), 0), poss: ms.reduce((a, x) => a + poss(x.m), 0), must: ms.reduce((a, x) => a + cnt(x.m, "Must"), 0), adv: ms.reduce((a, x) => a + cnt(x.m, "Advisory"), 0) };
+}
+
+/* ---------- Views ---------- */
+function route() {
+  const h = new URLSearchParams(location.hash.slice(1)), mk = h.get("model");
+  UI.view = mk ? "models" : (h.get("view") || "overview");
+  if (mk) UI.sel = mk;
+  if (UI.view === "models" && !models().some(x => x.m.key === UI.sel)) { const f = models().find(x => x.m.rows.length) || models()[0]; UI.sel = f ? f.m.key : null; }
+  render();
+}
 function render() {
-  $("legend").hidden = false; $("mainwrap").hidden = false;
-  $("strip").innerHTML = vendors.map(v => {
-    const ms = v.files.flatMap(f => (f.models || []).map(m => ({ m, key: v.folder + "|" + f.name + "|" + m.name })));
-    const filled = ms.filter(x => x.m.rows.length).length, parts = ms.reduce((a, x) => a + x.m.rows.length, 0);
-    const last = v.files.map(f => f.modified).sort().pop();
-    const sq = !v.files.length ? `<span class="none">資料夾內沒有檔案</span>` : !ms.length ? `<span class="none">${esc(v.files.find(f => f.error)?.error || "檔案內沒有機種頁籤")}</span>`
-      : ms.map((x, i) => `<button class="${x.m.rows.length ? "on" : ""} ${x.key === sel ? "sel" : ""}" data-k="${esc(x.key)}" title="${esc(x.m.name)}（${x.m.rows.length} 列）">${i + 1}</button>`).join("");
-    return `<div class="vrow"><div class="vname">${esc(v.name)}<small>${last ? "更新 " + esc(fmt(last)) : "—"}</small></div><div class="sq">${sq}</div><div class="vfig"><b>${filled}/${ms.length}</b><span>機種已填 · ${parts} 料件</span></div></div>`;
-  }).join("");
-  $("nav").innerHTML = vendors.map(v => {
-    const items = v.files.flatMap(f => (f.models || []).map(m => { const k = v.folder + "|" + f.name + "|" + m.name; return `<li><button data-k="${esc(k)}" class="${k === sel ? "sel" : ""}"><span>${esc(m.name)}</span><em>${m.rows.length ? m.rows.length + " 列" : "空白"}</em></button></li>`; }));
-    const errs = v.files.filter(f => f.error).map(f => `<div class="ferr">${esc(f.name)}：${esc(f.error)}</div>`).join("");
-    return `<h3>${esc(v.name)}</h3>${items.length ? `<ul>${items.join("")}</ul>` : `<div class="ferr" style="color:var(--mute)">${v.files.length ? "" : "沒有檔案"}</div>`}${errs}`;
-  }).join("");
-  renderDetail();
+  $("acts").hidden = false; $("tabs").hidden = false;
+  for (const a of $("tabs").querySelectorAll("a")) a.classList.toggle("on", a.dataset.v === UI.view);
+  $("vOverview").hidden = UI.view !== "overview"; $("vModels").hidden = UI.view !== "models"; $("vInsights").hidden = UI.view !== "insights";
+  $("src").innerHTML = `Source: Dropbox · D-PG_PDM / 03_Product / 05. ViewSonic Self-Control List · ${S.cached ? `<b>Showing saved data from ${esc(fmt(S.loadedAt))} — refreshing…</b>` : "Loaded " + esc(fmt(S.loadedAt))}`;
+  if (UI.view === "overview") renderOverview(); else if (UI.view === "models") { renderNav(); renderDetail(); } else renderInsights();
 }
-function table(rows, extra) {
-  const head = (extra ? ["供應商", "機種"] : []).concat(COLS);
-  return `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(x =>
-    `<tr class="${/banned/i.test(x.r[10]) ? "ban" : ""}">${extra ? `<td>${esc(x.v)}</td><td>${esc(x.m)}</td>` : ""}${x.r.map((v, i) => `<td class="${i === 3 ? "pn" : ""}">${esc(v.trim())}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function renderOverview() {
+  const st = S.vendors.map(v => ({ v, s: vstat(v) })), all = models();
+  const T = k => st.reduce((a, x) => a + x.s[k], 0);
+  const rx = S.rx ? (S.rx.error ? `<div class="alert"><b>Restriction list</b><br>${esc(S.rx.error)}</div>`
+    : `<div class="muted">Using <b>${esc(S.rx.file)}</b> (updated ${esc(fmtD(S.rx.modified))}, list date ${esc(S.rx.date8 || "unknown")})${S.aliasFile ? ` · aliases from ${esc(S.aliasFile)}` : ""}</div>
+      <div class="sheets">${S.rxInfo.map(s => `<label><input type="checkbox" data-sheet="${esc(s.name)}" ${S.enabled.has(s.name) ? "checked" : ""} ${s.skipped || !S.live ? "disabled" : ""}>${esc(s.name)} <span class="muted">${s.skipped ? "(no name column found)" : s.count + " entries"}</span></label>`).join("")}</div>
+      ${!S.live ? `<div class="muted" style="margin-top:6px">Sheet selection is available once the data has refreshed.</div>` : ""}`) : `<div class="muted">No restriction list found in “00. Restriction List”.</div>`;
+  $("vOverview").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><b>${S.vendors.length}</b><span>Vendors</span></div>
+      <div class="kpi"><b>${T("filled")}/${all.length}</b><span>Model sheets filled</span></div>
+      <div class="kpi"><b>${T("parts")}</b><span>Parts listed</span></div>
+      <div class="kpi warn"><b>${T("hit")}</b><span>Restricted parts${T("poss") ? ` · ${T("poss")} to review` : ""}</span></div>
+      <div class="kpi amb"><b>${T("must")}</b><span>Must-fix issues · ${T("adv")} advisory</span></div>
+    </div>
+    <div class="panel"><h3>Restriction check</h3>${rx}</div>
+    <h3>Vendors</h3>
+    <div>${st.map(({ v, s }) => `
+      <div class="vb">
+        <div class="vn">${esc(v.name)}<small>${s.last ? "Updated " + esc(fmt(s.last)) : "—"}</small>
+          <div class="badges"><span class="bd ${s.status[1]}">${s.status[0]}</span>${s.flags.map(f => `<span class="bd ${f[1]}">${esc(f[0])}</span>`).join("")}</div></div>
+        <div class="sq">${!v.files.length ? `<span class="none">No file in this folder</span>` : !s.ms.length ? `<span class="none">${esc(v.files.find(f => f.error)?.error || "No model sheets in the file")}</span>`
+          : s.ms.map((x, i) => `<button class="${x.m.rows.length ? "on" : ""} ${hits(x.m) ? "hit" : ""} ${cnt(x.m, "Must") ? "must" : ""}" data-k="${esc(x.m.key)}" title="${esc(x.m.name)}: ${x.m.rows.length} parts, ${hits(x.m)} restricted, ${cnt(x.m, "Must")} must-fix">${i + 1}</button>`).join("")}</div>
+        <div class="nums"><div class="w"><b>${s.hit}</b><span>Restricted</span></div><div class="a"><b>${s.must}</b><span>Must-fix</span></div><div><b>${s.adv}</b><span>Advisory</span></div></div>
+        <div class="vact"><button class="btn ghost sm" data-act="exp" data-v="${esc(v.folder)}">Export issues</button><button class="btn ghost sm" data-act="mail" data-v="${esc(v.folder)}">Copy email text</button></div>
+      </div>`).join("")}</div>
+    <div class="legend"><span><i class="f"></i>Sheet has parts</span><span><i></i>Sheet is empty</span><span><i class="h"></i>Restricted part found</span><span><i class="m"></i>Must-fix issues</span><span>Click a square to open the model</span></div>`;
 }
+function passFilter(m) { return UI.filter === "all" || (UI.filter === "issues" && cnt(m, "Must")) || (UI.filter === "hits" && hits(m)) || (UI.filter === "empty" && !m.rows.length); }
+function renderNav() {
+  for (const b of $("chips").querySelectorAll("button")) b.classList.toggle("on", b.dataset.f === UI.filter);
+  $("navlist").innerHTML = S.vendors.map(v => {
+    const items = v.files.flatMap(f => (f.models || []).filter(passFilter).map(m => `<li><button data-k="${esc(m.key)}" class="${m.key === UI.sel ? "sel" : ""}"><span>${esc(m.name)}</span><em>${hits(m) ? `<span class="bd warn">${hits(m)}</span>` : ""}${cnt(m, "Must") ? `<span class="bd amb">${cnt(m, "Must")}</span>` : ""}${m.rows.length ? "" : `<span class="bd">Empty</span>`}</em></button></li>`));
+    const errs = v.files.filter(f => f.error).map(f => `<div class="ferr">${esc(f.name)}: ${esc(f.error)}</div>`).join("");
+    if (!items.length && !errs && UI.filter !== "all") return "";
+    return `<h4>${esc(v.name)}</h4>${items.length ? `<ul>${items.join("")}</ul>` : `<div class="ferr" style="color:var(--mute)">${v.files.length ? "No matching models" : "No file"}</div>`}${errs}`;
+  }).join("") || `<div class="muted" style="margin-top:12px">No models match this filter.</div>`;
+}
+function checkCell(r) {
+  const out = [];
+  if (r.rx) out.push(`<span class="bd ${r.rx.level === "hit" ? "warn" : "amb"}">${r.rx.level === "hit" ? "Restricted" : "Review"}</span> ${esc(r.rx.name)} <span class="muted">(${esc(r.rx.sheet)})</span>`);
+  if (r.internal) out.push(`<span class="bd warn">Internal list</span> ${esc(r.internal.pn)}`);
+  return out.join("<br>");
+}
+function partsTable(m) {
+  const by = new Map(); for (const i of m.issues || []) if (i.ri != null && i.ci != null) { const k = i.ri + ":" + i.ci; if (!by.has(k)) by.set(k, []); by.get(k).push(i); }
+  return `<div class="scroll"><table><thead><tr><th>Row</th>${COLS.map(h => `<th>${h}</th>`).join("")}<th>Restriction check</th></tr></thead><tbody>${m.rows.map((r, ri) => {
+    const cls = [r.st?.red && "red", r.st?.blue && "blue", r.st?.strike && "strike"].filter(Boolean).join(" ");
+    return `<tr class="${cls}"><td class="num muted">${r.rowNum}</td>${r.c.map((v, ci) => { const is = by.get(ri + ":" + ci); const k = is ? (is.some(i => i.sev === "Must") ? "must" : "adv") : ""; return `<td class="${ci === 3 ? "pn " : ""}${k}"${is ? ` title="${esc(is.map(i => i.sev + ": " + i.msg).join("\n"))}"` : ""}>${esc(v)}</td>`; }).join("")}<td class="chk">${checkCell(r)}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+function issuesTable(m) {
+  const I = [...(m.issues || [])].sort((a, b) => (a.sev === b.sev ? 0 : a.sev === "Must" ? -1 : 1));
+  if (!I.length) return `<div class="empty">No issues found on this sheet.</div>`;
+  return `<div class="scroll"><table><thead><tr><th>Severity</th><th>Row</th><th>No.</th><th>Column</th><th>Issue</th><th>How to fix</th></tr></thead><tbody>${I.map(i => { const r = i.ri != null ? m.rows[i.ri] : null;
+    return `<tr><td><span class="bd ${i.sev === "Must" ? "amb" : ""}">${i.sev}</span></td><td class="num">${r ? r.rowNum : "—"}</td><td class="num">${r ? esc(r.c[0]) : "—"}</td><td>${i.ci != null ? COLS[i.ci] : "Sheet"}</td><td>${esc(i.msg)}</td><td>${esc(i.fix)}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+function dropboxLink(f) { return "https://www.dropbox.com/home" + encodeURI(String(f.path || "").replace(/\/[^/]*$/, "")) + "?preview=" + encodeURIComponent(f.name); }
 function renderDetail() {
   const d = $("detail");
-  if (query) {
-    const q = query.toLowerCase();
-    const hits = allModels().flatMap(x => x.m.rows.filter(r => r.join(" ").toLowerCase().includes(q)).map(r => ({ r, v: x.v.name, m: x.m.name })));
-    d.innerHTML = `<div class="dhead"><div><h2>搜尋「${esc(query)}」</h2><div class="meta">${hits.length} 筆，橫跨所有供應商與機種</div></div></div>` + (hits.length ? table(hits, true) : `<div class="empty">沒有符合的料件</div>`);
+  if (UI.query) {
+    const q = UI.query.toLowerCase();
+    const hitsQ = models().flatMap(x => x.m.rows.filter(r => r.c.join(" ").toLowerCase().includes(q)).map(r => ({ r, v: x.v.name, m: x.m })));
+    d.innerHTML = `<div class="dhead"><div><h2>Search: “${esc(UI.query)}”</h2><div class="meta">${hitsQ.length} parts across all vendors and models</div></div></div>` + (hitsQ.length
+      ? `<div class="scroll"><table><thead><tr><th>Vendor</th><th>Model</th>${COLS.map(h => `<th>${h}</th>`).join("")}<th>Restriction check</th></tr></thead><tbody>${hitsQ.map(x => `<tr><td>${esc(x.v)}</td><td><a href="#model=${encodeURIComponent(x.m.key)}">${esc(x.m.name)}</a></td>${x.r.c.map((v, i) => `<td class="${i === 3 ? "pn" : ""}">${esc(v)}</td>`).join("")}<td class="chk">${checkCell(x.r)}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="empty">No matching parts.</div>`);
     return;
   }
-  const x = findSel();
-  if (!x) { d.innerHTML = `<div class="empty">目前沒有任何機種頁籤</div>`; return; }
+  const x = models().find(y => y.m.key === UI.sel);
+  if (!x) { d.innerHTML = `<div class="empty">No model sheets found.</div>`; return; }
   const { v, f, m } = x, mt = m.meta;
-  const link = "https://www.dropbox.com/home" + encodeURI(f.path.replace(/\/[^/]*$/, "")) + "?preview=" + encodeURIComponent(f.name);
   d.innerHTML = `<div class="dhead"><div><h2>${esc(m.name)}</h2><div class="meta">
-    <span>供應商 <b>${esc(v.name)}</b></span><span>表頭型號 <b>${esc(mt.model || "未填")}</b></span>
-    <span>填表人 <b>${esc(mt.by || "未填")}</b></span><span>填表日期 <b>${esc(mt.date || "未填")}</b></span>
-    <span>檔案更新 <b>${esc(fmt(f.modified))}</b></span></div></div>
-    <a class="btn ghost" href="${esc(link)}" target="_blank" rel="noopener">在 Dropbox 開啟</a></div>
-    <div class="note">紅底為備註含 NDAA Banned 的料件。字色與刪除線請以原檔為準。</div>
-    ${m.rows.length ? table(m.rows.map(r => ({ r }))) : `<div class="empty">此機種頁籤尚未填寫料件</div>`}`;
+      <span>Vendor <b>${esc(v.name)}</b></span><span>Header model <b>${esc(mt.model || "—")}</b></span><span>Prepared by <b>${esc(mt.by || "—")}</b></span>
+      <span>Date <b>${esc(mt.date || "—")}</b></span><span>File updated <b>${esc(fmt(f.modified))}</b></span></div>
+      <div class="badges" style="margin-top:8px"><span class="bd">${m.rows.length} parts</span>${hits(m) ? `<span class="bd warn">${hits(m)} restricted</span>` : ""}${poss(m) ? `<span class="bd amb">${poss(m)} to review</span>` : ""}<span class="bd amb">${cnt(m, "Must")} must-fix</span><span class="bd">${cnt(m, "Advisory")} advisory</span>${f.styled === false ? `<span class="bd">Font colours not readable</span>` : ""}</div></div>
+    <a class="btn ghost no-print" href="${esc(dropboxLink(f))}" target="_blank" rel="noopener">Open in Dropbox</a></div>
+    <div class="dtabs"><button data-dt="parts" class="${UI.dtab === "parts" ? "on" : ""}">Parts</button><button data-dt="issues" class="${UI.dtab === "issues" ? "on" : ""}">Issues (${(m.issues || []).length})</button><button data-dt="changes" class="${UI.dtab === "changes" ? "on" : ""}">Changes</button></div>
+    <div id="dbody"></div>`;
+  const b = $("dbody");
+  if (UI.dtab === "parts") b.innerHTML = m.rows.length ? `<div class="note">Rows keep the file’s red, blue and strikethrough formatting. Shaded cells have must-fix issues and underlined cells have advisory issues; hover to see why.</div>` + partsTable(m) : `<div class="empty">No parts are listed on this sheet yet.</div>`;
+  else if (UI.dtab === "issues") b.innerHTML = issuesTable(m);
+  else renderChanges(b, f, m);
 }
+async function renderChanges(b, f, m) {
+  if (!S.live) { b.innerHTML = `<div class="empty">Version comparison is available once the data has refreshed.</div>`; return; }
+  b.innerHTML = `<div class="note">Loading file versions…</div>`;
+  try {
+    if (!f.revs) f.revs = (await api("files/list_revisions", { path: f.id, mode: "id", limit: 20 })).entries || [];
+    const older = f.revs.slice(1);
+    if (!older.length) { b.innerHTML = `<div class="empty">This file has no earlier versions in Dropbox.</div>`; return; }
+    b.innerHTML = `<div class="row no-print"><label class="muted" for="revSel">Compare current version with</label><select id="revSel">${older.map(r => `<option value="${esc(r.rev)}">${esc(fmt(r.client_modified || r.server_modified))} (${Math.round((r.size || 0) / 1024)} KB)</option>`).join("")}</select><button class="btn sm" id="revGo">Compare</button></div><div id="diffOut" style="margin-top:12px"></div>`;
+    $("revGo").onclick = async () => {
+      const out = $("diffOut"); out.innerHTML = `<div class="note">Comparing…</div>`;
+      try {
+        const old = parseModels(XLSX.read(await download("rev:" + $("revSel").value), { type: "array" }), null).models.find(y => y.name === m.name);
+        if (!old) { out.innerHTML = `<div class="empty">This sheet did not exist in that version.</div>`; return; }
+        const d = diffRows(old, m);
+        const tbl = (rows, extra) => `<div class="scroll"><table><thead><tr>${extra ? "<th>Changed</th>" : ""}${COLS.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        const cells = r => r.c.map((v, i) => `<td class="${i === 3 ? "pn" : ""}">${esc(v)}</td>`).join("");
+        out.innerHTML = `<div class="badges"><span class="bd ok">${d.added.length} added</span><span class="bd warn">${d.removed.length} removed</span><span class="bd amb">${d.changed.length} changed</span>${d.header.length ? `<span class="bd">Header changed: ${esc(d.header.join(", "))}</span>` : ""}</div>
+          ${d.added.length ? `<h3 style="margin-top:16px">Added</h3>${tbl(d.added.map(r => `<tr>${cells(r)}</tr>`).join(""))}` : ""}
+          ${d.removed.length ? `<h3 style="margin-top:16px">Removed</h3>${tbl(d.removed.map(r => `<tr>${cells(r)}</tr>`).join(""))}` : ""}
+          ${d.changed.length ? `<h3 style="margin-top:16px">Changed</h3>${tbl(d.changed.map(x => `<tr><td>${esc(x.cols.map(j => COLS[j]).join(", "))}</td>${x.r.c.map((v, j) => `<td class="${j === 3 ? "pn " : ""}${x.cols.includes(j) ? "must" : ""}"${x.cols.includes(j) ? ` title="Before: ${esc(x.o.c[j])}"` : ""}>${esc(v)}</td>`).join("")}</tr>`).join(""), true)}<div class="muted" style="margin-top:6px">Hover a shaded cell to see the previous value.</div>` : ""}
+          ${!d.added.length && !d.removed.length && !d.changed.length ? `<div class="empty" style="margin-top:12px">No part changes between these versions.</div>` : ""}`;
+      } catch (e) { out.innerHTML = `<div class="alert"><b>Comparison failed</b><br>${esc(e.message)}</div>`; }
+    };
+  } catch (e) { b.innerHTML = `<div class="alert"><b>Could not load versions</b><br>${esc(e.message)}</div>`; }
+}
+function diffRows(old, cur) {
+  const key = r => { const pn = normPN(r.c[3]); return pn && pn !== "NA" ? pn : "~" + norm(r.c[2]) + "|" + norm(r.c[7]); };
+  const om = new Map(); old.rows.forEach(r => { const k = key(r); if (!om.has(k)) om.set(k, []); om.get(k).push(r); });
+  const added = [], changed = [];
+  cur.rows.forEach(r => { const arr = om.get(key(r)); if (!arr || !arr.length) { added.push(r); return; } const o = arr.shift(); const cols = COLS.map((_, j) => j).filter(j => o.c[j] !== r.c[j]); if (cols.length) changed.push({ o, r, cols }); });
+  const header = ["model", "vendor", "by", "date"].filter(k => (old.meta[k] || "") !== (cur.meta[k] || "")).map(k => ({ model: "Model", vendor: "Vendor", by: "Prepared by", date: "Date" })[k]);
+  return { added, removed: [...om.values()].flat(), changed, header };
+}
+function renderInsights() {
+  const vs = UI.insV === "all" ? S.vendors : S.vendors.filter(v => v.folder === UI.insV);
+  const rows = vs.flatMap(v => v.files.flatMap(f => (f.models || []).flatMap(m => m.rows.map(r => ({ v, m, r })))));
+  const countries = new Map(), brands = new Map();
+  for (const { v, m, r } of rows) {
+    const o = r.c[8] && !isNA(r.c[8]) ? r.c[8] : "(blank)"; countries.set(o, (countries.get(o) || 0) + 1);
+    const b = r.c[7]; if (!b || isNA(b)) continue; const k = b.toLowerCase();
+    if (!brands.has(k)) brands.set(k, { b, o: new Set(), models: new Set(), n: 0, rx: null });
+    const e = brands.get(k); e.n++; e.models.add(v.name + " / " + m.name); if (r.c[8]) e.o.add(r.c[8]); if (r.rx && (!e.rx || r.rx.level === "hit")) e.rx = r.rx;
+  }
+  const cs = [...countries.entries()].sort((a, b) => b[1] - a[1]), max = cs[0]?.[1] || 1, tot = rows.length || 1;
+  const bs = [...brands.values()].sort((a, b) => b.models.size - a.models.size || b.n - a.n).slice(0, 40);
+  const hitRows = rows.filter(x => x.r.rx || x.r.internal);
+  $("vInsights").innerHTML = `
+    <div class="row" style="margin:20px 0"><label class="muted" for="insV">Vendor</label><select id="insV"><option value="all">All vendors</option>${S.vendors.map(v => `<option value="${esc(v.folder)}" ${UI.insV === v.folder ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select><span class="muted">${rows.length} parts</span></div>
+    <div class="grid2">
+      <div class="panel"><h3>Brand origin</h3><div class="muted" style="margin-bottom:10px">Share of listed parts by brand origin country.</div>
+        <div class="bars">${cs.map(([k, n]) => `<div class="bar"><span style="color:var(--ink)">${esc(k)}</span><i style="width:${(n / max * 100).toFixed(1)}%"></i><span>${n} · ${Math.round(n / tot * 100)}%</span></div>`).join("") || `<div class="muted">No parts yet.</div>`}</div></div>
+      <div class="panel"><h3>Restricted and review items</h3>${hitRows.length ? `<div class="scroll"><table><thead><tr><th>Vendor</th><th>Model</th><th>Part Number</th><th>Brand</th><th>Result</th></tr></thead><tbody>${hitRows.map(x => `<tr><td>${esc(x.v.name)}</td><td><a href="#model=${encodeURIComponent(x.m.key)}">${esc(x.m.name)}</a></td><td class="pn">${esc(x.r.c[3])}</td><td>${esc(x.r.c[7])}</td><td>${checkCell(x.r)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="muted">None found with the selected restriction sheets.</div>`}</div>
+    </div>
+    <div class="panel"><h3>Brands by number of models</h3><div class="scroll"><table><thead><tr><th>Brand</th><th>Origin</th><th>Models</th><th>Rows</th><th>Restriction check</th></tr></thead><tbody>${bs.map(e => `<tr><td>${esc(e.b)}</td><td>${esc([...e.o].join(", "))}</td><td class="num" title="${esc([...e.models].join("\n"))}">${e.models.size}</td><td class="num">${e.n}</td><td>${e.rx ? checkCell({ rx: e.rx }) : ""}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
+/* ---------- Exports ---------- */
+function issueRecords(vs) {
+  const out = [];
+  for (const v of vs) for (const f of v.files) for (const m of f.models || []) for (const i of m.issues || []) { const r = i.ri != null ? m.rows[i.ri] : null;
+    out.push({ Vendor: v.name, File: f.name, Model: m.name, "Excel Row": r ? r.rowNum : "", "No.": r ? r.c[0] : "", Column: i.ci != null ? COLS[i.ci] : "Sheet", Severity: i.sev, Issue: i.msg, "How to fix": i.fix }); }
+  return out.sort((a, b) => a.Vendor.localeCompare(b.Vendor) || a.Model.localeCompare(b.Model) || (a.Severity === b.Severity ? 0 : a.Severity === "Must" ? -1 : 1));
+}
+function rxRecords(vs) {
+  const out = [];
+  for (const v of vs) for (const f of v.files) for (const m of f.models || []) for (const r of m.rows) if (r.rx || r.internal)
+    out.push({ Vendor: v.name, Model: m.name, "Excel Row": r.rowNum, "No.": r.c[0], "Item Name": r.c[2], "Part Number": r.c[3], Brand: r.c[7], Result: r.internal ? "Internal restricted list" : r.rx.level === "hit" ? "Restricted" : "Review", "Matched Entity": r.internal ? r.internal.pn : r.rx.name, "List Sheet": r.rx ? r.rx.sheet : "", "Source of Law": r.rx ? r.rx.law : "", "Vendor Notes": r.c[10] });
+  return out;
+}
+function partRecords() {
+  const out = [];
+  for (const v of S.vendors) for (const f of v.files) for (const m of f.models || []) for (const r of m.rows) {
+    const o = { Vendor: v.name, Model: m.name, File: f.name, "Excel Row": r.rowNum }; COLS.forEach((h, i) => o[h] = r.c[i]);
+    o["Restriction Check"] = r.internal ? "Internal restricted list" : r.rx ? (r.rx.level === "hit" ? "Restricted" : "Review") : ""; o["Matched Entity"] = r.rx ? r.rx.name : r.internal ? r.internal.pn : "";
+    o["Must-fix Issues"] = (m.issues || []).filter(i => i.ri === m.rows.indexOf(r) && i.sev === "Must").length; out.push(o);
+  }
+  return out;
+}
+function writeBook(name, sheets) {
+  const wb = XLSX.utils.book_new();
+  for (const [n, rows] of sheets) { const data = rows.length ? rows : [{ Info: "No records" }]; const ws = XLSX.utils.json_to_sheet(data);
+    ws["!cols"] = Object.keys(data[0]).map(k => ({ wch: Math.min(60, Math.max(8, k.length + 2, ...data.slice(0, 300).map(r => Math.max(...String(r[k] ?? "").split("\n").map(s => s.length)) + 2))) }));
+    XLSX.utils.book_append_sheet(wb, ws, n.slice(0, 31)); }
+  XLSX.writeFile(wb, name);
+}
+const safe = s => String(s).replace(/[^A-Za-z0-9 _.-]+/g, "").trim().replace(/\s+/g, "_") || "Vendor";
+function emailText(v) {
+  const s = vstat(v), d8 = S.rx?.date8 || "", lines = [];
+  lines.push(`Dear ${v.name} team,`, "", `We reviewed the ViewSonic Self-Control List file(s) in Dropbox as of ${fmtD(new Date().toISOString())}. Please correct the items below and upload the updated file.`, "");
+  if (!v.files.length) lines.push("- We could not find a Self-Control List file from you. Please submit one for each ViewSonic model before project kick-off.", "");
+  for (const { m } of s.ms) {
+    const I = (m.issues || []).filter(i => i.sev === "Must"), A = (m.issues || []).filter(i => i.sev === "Advisory");
+    if (!I.length && !A.length) continue;
+    lines.push(`[${m.name}]`);
+    for (const i of [...I, ...A]) { const r = i.ri != null ? m.rows[i.ri] : null; lines.push(`- ${i.sev === "Must" ? "" : "(Advisory) "}${r ? `Row ${r.rowNum}${r.c[0] ? ` (No. ${r.c[0]})` : ""}, ${COLS[i.ci] || "row"}: ` : ""}${i.msg}. ${i.fix}`); }
+    lines.push("");
+  }
+  const rx = rxRecords([v]);
+  if (rx.length) { lines.push(`Restriction list check (${S.rx?.file || "restriction list"}${d8 ? ", " + d8 : ""}):`); rx.forEach(r => lines.push(`- ${r.Model}, row ${r["Excel Row"]}: ${r.Brand} ${r["Part Number"]} — ${r.Result}: ${r["Matched Entity"]}. ${/banned/i.test(r["Vendor Notes"]) ? "Already marked NDAA Banned in Notes." : "Please confirm and update the Notes column."}`)); lines.push(""); }
+  lines.push("Reminder: list every key component (main and alternative parts) in English, start Notes with “For VSTW reference”, and re-check all parts whenever ViewSonic releases a new restriction list.", "", "Best regards,");
+  return lines.join("\n");
+}
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+
+/* ---------- Login screen ---------- */
 function showLogin(msg) {
-  $("acts").hidden = true; $("mainwrap").hidden = true; $("legend").hidden = true; $("strip").innerHTML = "";
-  $("status").innerHTML = `<div class="login">
-    ${msg ? `<div class="alert" style="text-align:left"><b>提醒</b><br>${esc(msg)}</div>` : ""}
-    <p>請用有「05. ViewSonic Self-Control List」資料夾權限的 Dropbox 帳號登入。頁面只會讀取檔案，不會修改任何內容。</p>
-    <button class="btn" id="loginBtn">用 Dropbox 登入</button></div>`;
+  $("acts").hidden = true; $("tabs").hidden = true; ["vOverview", "vModels", "vInsights"].forEach(id => $(id).hidden = true);
+  $("status").innerHTML = `<div class="login">${msg ? `<div class="alert" style="text-align:left"><b>Notice</b><br>${esc(msg)}</div>` : ""}
+    <p>Sign in with a Dropbox account that has access to the “05. ViewSonic Self-Control List” folder. This page only reads files and never changes them.</p>
+    <button class="btn" id="loginBtn">Sign in with Dropbox</button></div>`;
   $("loginBtn").onclick = login;
 }
 
-document.addEventListener("click", e => {
-  const b = e.target.closest("button[data-k]"); if (!b) return;
-  sel = b.dataset.k; query = ""; $("q").value = ""; render();
-  if (window.innerWidth < 900) $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+/* ---------- Events ---------- */
+document.addEventListener("click", async e => {
+  const k = e.target.closest("button[data-k]");
+  if (k) { UI.query = ""; $("q").value = ""; UI.dtab = "parts"; location.hash = "model=" + encodeURIComponent(k.dataset.k); if (window.innerWidth < 960) setTimeout(() => $("detail").scrollIntoView({ behavior: "smooth" }), 50); return; }
+  const dt = e.target.closest("button[data-dt]"); if (dt) { UI.dtab = dt.dataset.dt; renderDetail(); return; }
+  const ch = e.target.closest("#chips button"); if (ch) { UI.filter = ch.dataset.f; renderNav(); return; }
+  const a = e.target.closest("button[data-act]"); if (!a) return;
+  const v = S.vendors.find(x => x.folder === a.dataset.v); if (!v) return;
+  if (a.dataset.act === "exp") writeBook(`Issues_${safe(v.name)}_${today8()}.xlsx`, [["Issues", issueRecords([v])], ["Restriction Check", rxRecords([v])]]);
+  if (a.dataset.act === "mail") { const t = emailText(v); try { await navigator.clipboard.writeText(t); toast("Email text copied"); } catch { $("dlgT").textContent = "Email text for " + v.name; $("dlgX").value = t; $("dlg").hidden = false; $("dlgX").select(); } }
 });
-$("q").addEventListener("input", e => { query = e.target.value.trim(); renderDetail(); });
+document.addEventListener("change", e => {
+  if (e.target.matches("input[data-sheet]")) { e.target.checked ? S.enabled.add(e.target.dataset.sheet) : S.enabled.delete(e.target.dataset.sheet); store.set("scl_sheets", [...S.enabled]); analyze(); saveCache(); render(); }
+  if (e.target.id === "insV") { UI.insV = e.target.value; renderInsights(); }
+});
+$("q").addEventListener("input", e => { UI.query = e.target.value.trim(); renderDetail(); });
 $("reload").addEventListener("click", load);
-$("logout").addEventListener("click", () => { store.del("dbx_tok"); pathRoot = null; vendors = []; showLogin(); });
+$("print").addEventListener("click", () => window.print());
+$("expParts").addEventListener("click", () => writeBook(`Self-Control_All_Parts_${today8()}.xlsx`, [["All Parts", partRecords()], ["Restriction Check", rxRecords(S.vendors)]]));
+$("expIssues").addEventListener("click", () => writeBook(`Self-Control_All_Issues_${today8()}.xlsx`, [["Issues", issueRecords(S.vendors)], ["Restriction Check", rxRecords(S.vendors)]]));
+$("logout").addEventListener("click", () => { store.del("dbx_tok"); store.del("scl_cache_v2"); pathRoot = null; S.vendors = []; S.live = false; showLogin(); });
+$("dlgC").addEventListener("click", () => $("dlg").hidden = true);
+window.addEventListener("hashchange", () => { if (S.vendors.length) route(); });
 
 (async () => {
-  if (!DROPBOX_APP_KEY || DROPBOX_APP_KEY.startsWith("PASTE")) {
-    $("status").innerHTML = `<div class="alert"><b>尚未設定 Dropbox App Key</b><br>請在 index.html 裡把 DROPBOX_APP_KEY 換成你的 App Key。</div>`; return;
-  }
   try { await handleRedirect(); } catch (e) { return showLogin(e.message); }
   if (!(await accessToken())) return showLogin();
-  $("acts").hidden = false;
+  if (loadCache()) route();
   load();
 })();
 }
